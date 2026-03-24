@@ -22,17 +22,20 @@ app.use(express.urlencoded({ limit: "40kb", extended: true }));
 app.use("/api/v1/users", userRoutes);
 
 const start = async () => {
-    app.set("mongo_user")
-    const connectionDb = await mongoose.connect("mongodb+srv://imdigitalashish:imdigitalashish@cluster0.cujabk4.mongodb.net/")
-
-    console.log(`MONGO Connected DB HOst: ${connectionDb.connection.host}`)
-    server.listen(app.get("port"), () => {
-        console.log("LISTENIN ON PORT 8000")
-    });
-
-
-
-}
+    try {
+      const connectionDb = await mongoose.connect(
+        "mongodb+srv://nafisa:123@cluster0.y8nrnef.mongodb.net/zoom?retryWrites=true&w=majority"
+      );
+  
+      console.log(`Mongo Connected: ${connectionDb.connection.host}`);
+  
+      server.listen(app.get("port"), () => {
+        console.log("LISTENING ON PORT 8000");
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
 
 
